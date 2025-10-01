@@ -1,0 +1,172 @@
+/*Reset the default style on the page*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Center the content of the page */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #111827;
+  font-family: "Courier New", monospace;
+}
+
+/* The container of the stop watch */
+.container {
+  position: relative;
+  text-align: center;
+  background: #1f2937;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  width: 300px;
+}
+
+/* theme toggle button */
+.theme-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #f9fafb;
+}
+
+/* Display for the time */
+#display {
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  font-size: 3rem;
+  color: #10b981;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+#display .seconds {
+  font-size: 1em;
+}
+
+#display .milliseconds {
+  font-size: 1.2rem;
+  vertical-align: baseline;
+  margin-left: 4px;
+  color: #facc15;
+}
+
+/* buttons layout */
+.buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* buttons */
+button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+  flex: 1;
+  min-width: 80px;
+}
+
+/*Individual button style  */
+#start {
+  background: #10b981;
+  color: white;
+}
+
+#stop {
+  background: #ef4444;
+  color: white;
+}
+
+#reset {
+  background: #283fc1;
+  color: white;
+}
+
+#lap {
+  background: #f59e0b;
+  color: white;
+}
+
+/* hover effects */
+button:hover {
+  opacity: 0.85;
+  transform: scale(1.05);
+}
+
+#laps {
+  margin-top: 20px;
+  text-align: left;
+  list-style: none;
+  max-height: 150px;
+  overflow: auto;
+  padding-right: 10px;
+}
+
+#laps li {
+  color: #f9fafb;
+  font-size: 0.9rem;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Light mode */
+.light-mode {
+  background-color: #f9fafb;
+  color: #111827;
+}
+
+.light-mode .container {
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.light-mode #display {
+  color: #2563eb;
+}
+
+.light-mode #laps li {
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.light-mode .theme-btn {
+  color: #111827;
+}
+
+/* mobile responsive */
+@media (max-width: 480px) {
+  .container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  #display {
+    font-size: 2rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  button {
+    font-size: 0.9rem;
+    padding: 12px;
+  }
+}
